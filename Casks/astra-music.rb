@@ -4,7 +4,7 @@ cask "astra-music" do
 
   url "https://github.com/Boof2015/astra/releases/download/v#{version}/Astra-#{version}-Mac-arm64.dmg"
   name "Astra"
-  desc "Astra is a desktop music player for people who still have a music library"
+  desc "Music player with gapless playback, parametric EQ, and real-time DSP visualizers"
   homepage "https://github.com/Boof2015/astra"
 
   livecheck do
@@ -16,4 +16,17 @@ cask "astra-music" do
   depends_on macos: :monterey
 
   app "Astra.app"
+
+  uninstall quit: "com.astra.musicplayer"
+
+  zap trash: [
+    "~/Library/Application Support/astra",
+    "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.astra.musicplayer.sfl*",
+    "~/Library/Application Support/CrashReporter/Astra_*.plist",
+    "~/Library/Caches/com.astra.musicplayer",
+    "~/Library/Logs/Astra",
+    "~/Library/Logs/DiagnosticReports/Astra-*.ips",
+    "~/Library/Preferences/com.astra.musicplayer.plist",
+    "~/Library/Saved Application State/com.astra.musicplayer.savedState",
+  ]
 end
