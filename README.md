@@ -32,8 +32,16 @@ brew upgrade --cask boof2015/tap/astra-music
 
 ## Uninstallation
 
+To uninstall Astra while preserving your settings and library data, run:
+
 ```sh
 brew uninstall --cask boof2015/tap/astra-music
+```
+
+To uninstall Astra and remove its associated application data, run:
+
+```sh
+brew uninstall --cask --zap boof2015/tap/astra-music
 ```
 
 To remove this tap after uninstalling its packages:
@@ -41,6 +49,17 @@ To remove this tap after uninstalling its packages:
 ```sh
 brew untap boof2015/tap
 ```
+
+### Clean reinstallation
+
+To reinstall Astra with its default configuration, run:
+
+```sh
+brew reinstall --cask --zap boof2015/tap/astra-music
+```
+
+> [!WARNING]
+> Using `--zap` removes Astra's local application data, which may include playlists, listening history, ratings and custom presets. Back up any data you wish to retain before proceeding. Music files stored in your regular music directories are unaffected.
 
 ## Maintenance
 
